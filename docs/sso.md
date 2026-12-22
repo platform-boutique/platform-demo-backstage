@@ -67,6 +67,5 @@ addresses are among them so that Argo CD and Backstage can reach the issuer from
 
 | Thing | Why |
 |---|---|
-| Hubble UI | It has no authentication at all; the way to give it a login is a reverse proxy (`oauth2-proxy`) in front of it. The plan is to replace it with a Backstage view rather than to wrap it |
 | Prometheus-style endpoints and gRPC services | Not user interfaces |
 | Logging out everywhere | Each application has its own session. Signing out of one does not sign you out of the others |

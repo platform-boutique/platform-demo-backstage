@@ -22,7 +22,7 @@ flowchart TB
   delivery --- argo["Resource<br/>Argo CD"]
   security --- kyv["Resource<br/>Kyverno"]
   security --- dex["Resource<br/>Dex"]
-  networking --- cil["Resource<br/>Cilium, Hubble"]
+  networking --- cil["Resource<br/>Cilium"]
   observability --- graf["Resources<br/>Grafana, Mimir, Loki, Tempo, Pyroscope, Alloy"]
 ```
 
@@ -32,7 +32,7 @@ flowchart TB
 | **System** | A group that is useful to look at together (shop, delivery, security, networking, observability, developer portal) | `catalog/platform.yaml` |
 | **Component** | Something with a repository: the eleven `app-*` repositories, the Helm repository, the shared workflows, the observability stack, the docs, the organisation profile, this portal | Each repository's `catalog-info.yaml` |
 | **API** | The gRPC interface of a service, with its `.proto` rendered in the API tab | The service's `catalog-info.yaml`, `$text` includes the proto |
-| **Resource** | Infrastructure without a repository of its own: the cluster, Argo CD, Kyverno, Dex, Cilium, Hubble, Grafana and its backends, Redis, the registry | `catalog/platform.yaml` |
+| **Resource** | Infrastructure without a repository of its own: the cluster, Argo CD, Kyverno, Dex, Cilium, Grafana and its backends, Redis, the registry | `catalog/platform.yaml` |
 | **Group / User** | The organisation and its people | The GitHub organisation (`githubOrg` provider) |
 
 Components point at their owner (`group:default/maintainers`), their system, what they `dependsOn` and which APIs they provide and

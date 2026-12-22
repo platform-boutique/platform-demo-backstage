@@ -49,7 +49,7 @@ kind: System
 metadata:
   name: networking
   title: Networking
-  description: Cilium (CNI, kube-proxy replacement, Gateway API, mutual authentication) and Hubble flow visibility.
+  description: Cilium (CNI, kube-proxy replacement, Gateway API, mutual authentication).
 spec:
   owner: group:default/maintainers
   domain: platform-demo
@@ -212,24 +212,6 @@ spec:
   owner: group:default/maintainers
   system: networking
   dependsOn: [resource:default/platform-demo-cluster]
----
-apiVersion: backstage.io/v1alpha1
-kind: Resource
-metadata:
-  name: hubble
-  title: Hubble
-  description: Flow visibility for Cilium - who talked to whom, what was dropped and why, which connections were authenticated.
-  annotations:
-    backstage.io/kubernetes-namespace: kube-system
-    backstage.io/kubernetes-label-selector: app.kubernetes.io/part-of=cilium,k8s-app=hubble-relay
-  links:
-    - { url: https://hubble.platform-demo.click, title: Hubble UI, icon: dashboard }
-  tags: [flows, network]
-spec:
-  type: flow-observability
-  owner: group:default/maintainers
-  system: networking
-  dependsOn: [resource:default/cilium]
 ---
 apiVersion: backstage.io/v1alpha1
 kind: Resource

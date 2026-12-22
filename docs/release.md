@@ -27,14 +27,14 @@ The Helm repository declares the image by digest; Kyverno and the Helm CI both r
 
 ## Custom plugins
 
-The four plugins live in their own repositories and are consumed as tarballs from `vendor/` until there is a package registry:
+The three plugins live in their own repositories and are consumed as tarballs from `vendor/` until there is a package registry:
 
 ```bash
 # in the plugin repository
 yarn build && yarn backstage-cli repo fix --publish
-for p in hubble hubble-backend; do (cd plugins/$p && yarn pack --out ../../dist-pack/$p.tgz); done
+for p in releases releases-backend; do (cd plugins/$p && yarn pack --out ../../dist-pack/$p.tgz); done
 # in this repository
-cp ../platform-demo-backstage-plugin-hubble/dist-pack/hubble.tgz vendor/platform-boutique-backstage-plugin-hubble-0.1.0.tgz   # and the backend one
+cp ../platform-demo-backstage-plugin-releases/dist-pack/releases.tgz vendor/platform-boutique-backstage-plugin-releases-0.1.0.tgz   # and the backend one
 yarn install
 ```
 

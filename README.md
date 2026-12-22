@@ -33,8 +33,8 @@ tools/techdocs/                 scaffold for the service sites, shared styleshee
 Dockerfile                      the multi-stage image build
 ```
 
-Deployment lives in `platform-demo-helm` (charts `backstage/` and `dex/`; Argo CD deploys them to EKS). Three plugins are written for this
-portal and live in their own repositories: `platform-demo-backstage-plugin-hubble`, `-releases` and `-policies`.
+Deployment lives in `platform-demo-helm` (charts `backstage/` and `dex/`; Argo CD deploys them to EKS). Two plugins are written for this
+portal and live in their own repositories: `platform-demo-backstage-plugin-releases` and `-policies`.
 
 ## Quick start
 

@@ -27,13 +27,12 @@ session cookie inside the iframe, and Grafana is configured with `allow_embeddin
 
 ## Custom plugins
 
-Four views have no plugin to install, or none that works with this stack, so each is its own repository with its own pipeline files
+Three views have no plugin to install, or none that works with this stack, so each is its own repository with its own pipeline files
 (the Backstage documentation's recommendation for plugins that are not part of the app). They are consumed as tarballs from `vendor/`
 until there is a package registry.
 
 | Plugin | What it shows | Source of truth | Status |
 |---|---|---|---|
-| `platform-demo-backstage-plugin-hubble` | Network tab and page: flows, drops and why, mutual authentication | Hubble Relay's gRPC API (`GetFlows`) | Not verified on EKS yet |
 | `platform-demo-backstage-plugin-releases` | Releases tab and page: what Argo CD runs vs. what the Helm repository declares, latest tag | Argo CD Applications (Kubernetes API), the Helm values via the URL reader, GitHub tags | Not verified on EKS yet |
 | `platform-demo-backstage-plugin-policies` | Policies tab and page: Kyverno findings per workload, the policy catalog | `PolicyReport`s and Kyverno policy kinds | Not verified on EKS yet |
 | `platform-demo-backstage-plugin-argocd` | Deployments tab: Argo CD sync and health, history, resources (packages `deployments` and `deployments-backend`) | Argo CD API with the signed-in person's Dex token | Not verified on EKS yet |
