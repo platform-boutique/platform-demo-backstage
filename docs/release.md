@@ -45,5 +45,11 @@ yarn backstage-cli versions:bump
 yarn install && yarn tsc
 ```
 
+The vendored plugins (`vendor/`) declare `@backstage/*` packages as regular dependencies, so they would pull in their own, older copy
+of the framework. Root `resolutions` in `package.json` point those ranges at the current release (`backend-defaults`, `frontend-plugin-api`,
+`plugin-catalog-react`), and `tar` is held at 8 for build tools that still ask for 6 or 7 (CVEs fixed only in 8). Check after every bump with
+`yarn why @backstage/frontend-plugin-api` that only one version is left, and drop the resolutions once the plugins are rebuilt against the
+new release with the framework packages as peer dependencies.
+
 Read the release notes of every minor version you skip. Third-party plugins (Argo CD, Kyverno, Grafana) lag behind the framework:
 check their peer dependencies before bumping. Dependabot does not touch the Backstage packages (they must move together).

@@ -4,7 +4,7 @@ The developer portal of the [platform-boutique](https://github.com/platform-bout
 every repository's documentation, and the live state of what runs (Kubernetes, Argo CD, Kyverno policy reports, Grafana, network
 flows, releases). Everyone signs in once, with GitHub, through [Dex](https://dexidp.io).
 
-Built with [Backstage](https://backstage.io) 1.55 on the new backend and frontend systems. **The full documentation is in `docs/`** and is
+Built with [Backstage](https://backstage.io) 1.58 on the new backend and frontend systems. **The full documentation is in `docs/`** and is
 rendered in the portal itself (Docs tab of this component):
 
 | Page | Read it for |
