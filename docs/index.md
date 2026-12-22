@@ -8,7 +8,7 @@ about it, and how to use it. Everyone signs in once, with their GitHub account, 
 </div>
 
 <div class="pd-facts" markdown>
-<div><span>Framework</span><strong>Backstage 1.55</strong><small>new backend and frontend system</small></div>
+<div><span>Framework</span><strong>Backstage 1.58</strong><small>new backend and frontend system</small></div>
 <div><span>Sign-in</span><strong>Dex</strong><small>GitHub accounts, OIDC</small></div>
 <div><span>Database</span><strong>PostgreSQL 17</strong><small>catalog, search, sessions</small></div>
 <div><span>Cluster access</span><strong>Read-only</strong><small>a ClusterRole without Secrets</small></div>

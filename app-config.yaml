@@ -27,7 +27,7 @@ backend:
     port: 7007
   csp:
     connect-src: ["'self'", 'http:', 'https:']
-    # Grafana panels are embedded in entity pages (Grafana plugin) and Hubble/Argo links open in new tabs.
+    # Grafana panels are embedded in entity pages (Grafana plugin) and Argo links open in new tabs.
     frame-src: ["'self'", '${GRAFANA_URL:-https://grafana.platform-demo.click}']
   cors:
     origin: ${APP_BASE_URL:-http://localhost:3000}
@@ -57,11 +57,6 @@ grafana:
   # Where the browser reaches Grafana (links and embedded dashboards) and where the backend reaches it for the alerts list.
   domain: ${GRAFANA_URL:-https://grafana.platform-demo.click}
   unifiedAlerting: true
-
-hubble:
-  # Hubble Relay's gRPC endpoint (plaintext inside the cluster)
-  relayAddress: ${HUBBLE_RELAY_ADDRESS:-hubble-relay.kube-system.svc.cluster.local:80}
-  maxFlows: 200
 
 releases:
   argocdNamespace: argocd

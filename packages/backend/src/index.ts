@@ -31,8 +31,6 @@ backend.add(import('@backstage/plugin-kubernetes-backend'));
 // Kyverno policy findings per workload and the policy catalog (own plugin, platform-demo-backstage-plugin-policies)
 backend.add(import('@platform-boutique/backstage-plugin-policies-backend'));
 
-// Network flows from Hubble Relay (own plugin, platform-demo-backstage-plugin-hubble)
-backend.add(import('@platform-boutique/backstage-plugin-hubble-backend'));
 
 // Release state: what Argo CD runs vs. what the Helm repository declares (own plugin, platform-demo-backstage-plugin-releases)
 backend.add(import('@platform-boutique/backstage-plugin-releases-backend'));

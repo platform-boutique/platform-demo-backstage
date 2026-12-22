@@ -5,7 +5,7 @@
 # of Debian's utilities (util-linux, systemd, login ...), so it has none of their CVEs (the Debian-slim base had 47 HIGH/CRITICAL, none fixable).
 
 # ---- stage 1: package.json skeletons (keeps the dependency layer cached while only sources change) ----
-FROM node:24-trixie-slim@sha256:7f486cabe892bff8fef04c0f7da8dba84a560be3e4e2740b7a86afc57ebec315 AS packages
+FROM node:24-trixie-slim@sha256:fc3d17e5f2086c620cceb5410af6a7b1e44e6e3079865fbd991101784c896fe6 AS packages
 WORKDIR /app
 COPY package.json backstage.json ./
 COPY packages packages
@@ -13,7 +13,7 @@ COPY plugins plugins
 RUN find packages \! -name "package.json" -mindepth 2 -maxdepth 2 -exec rm -rf {} \+
 
 # ---- stage 2: build the frontend and the backend bundle ----
-FROM node:24-trixie-slim@sha256:7f486cabe892bff8fef04c0f7da8dba84a560be3e4e2740b7a86afc57ebec315 AS build
+FROM node:24-trixie-slim@sha256:fc3d17e5f2086c620cceb5410af6a7b1e44e6e3079865fbd991101784c896fe6 AS build
 ENV PYTHON=/usr/bin/python3
 RUN apt-get update && apt-get install -y --no-install-recommends python3 g++ build-essential libsqlite3-dev && rm -rf /var/lib/apt/lists/*
 USER node
@@ -32,7 +32,7 @@ COPY --chown=node:node . .
 RUN yarn tsc && yarn build:backend
 
 # ---- stage 3: prepare the runtime tree (the distroless image below cannot run commands) ----
-FROM node:24-trixie-slim@sha256:7f486cabe892bff8fef04c0f7da8dba84a560be3e4e2740b7a86afc57ebec315 AS runtime-prep
+FROM node:24-trixie-slim@sha256:fc3d17e5f2086c620cceb5410af6a7b1e44e6e3079865fbd991101784c896fe6 AS runtime-prep
 ENV NODE_ENV=production
 USER node
 WORKDIR /app
@@ -63,7 +63,7 @@ RUN mkdir -p /data && chown 65532:65532 /data
 
 # ---- stage 4: runtime ----
 # CA certificates (TLS to Dex and GitHub) are part of the distroless image; the user is `nonroot` (65532), the chart runs it as such.
-FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:59c479c9b8c123e66047315c968aa2d35e31ae5149c856e4110a79c8b3563f0b
+FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:5fdb66b60fd1637afb585b529db7d4a3c58df77d6deecae93e6fb918844497fe
 ENV NODE_ENV=production \
     NODE_OPTIONS="--max-old-space-size=768" \
     NODE_EXTRA_CA_CERTS=/app/certs/rds-global-bundle.pem \

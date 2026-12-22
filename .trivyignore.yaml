@@ -1,17 +1,10 @@
 # Accepted Trivy findings of the portal image. Each is time-boxed (expired_at): when it lapses the finding fails the pipeline again and
 # has to be re-examined. Only findings with NO fixed version anywhere belong here; anything fixable is upgraded instead.
 vulnerabilities:
-  - id: CVE-2026-93687
-    paths:
-      - "**/node_modules/braces/package.json"
-    expired_at: 2026-11-17
+  - id: CVE-2026-146838
+    expired_at: 2027-01-19
     statement: >-
-      braces 3.0.3 is the newest release that exists (published 2024-05-21) and the advisory names no fixed version, so there is nothing to
-      upgrade to. It is a transitive dependency of micromatch and chokidar. Re-check before the expiry date.
-  - id: CVE-2026-85393
-    paths:
-      - "**/node_modules/node-forge/package.json"
-    expired_at: 2026-11-17
-    statement: >-
-      node-forge 1.4.0 is the newest release that exists (published 2026-03-24) and the advisory names no fixed version, so there is
-      nothing to upgrade to. Re-check before the expiry date.
+      glibc (libc6 2.41-12+deb13u6) has no fixed version for Debian 13 (trixie). Checked on 2026-12-22: the Debian security tracker lists
+      trixie and trixie-security as vulnerable (fixed only in sid, glibc 2.43-10) and marks it "no-dsa (Minor issue)"; the newest
+      gcr.io/distroless/nodejs24-debian13 image still carries deb13u6. The bug is a buffer overflow in wcrtomb/wcsrtombs for the CP1255
+      character set, which only the yi_US locale uses; the distroless image ships no locales. Re-check before the expiry date.
